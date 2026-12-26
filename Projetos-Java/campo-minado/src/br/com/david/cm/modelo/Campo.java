@@ -1,5 +1,7 @@
 package br.com.david.cm.modelo;
 
+import br.com.david.cm.excecao.ExplosaoException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,5 +39,34 @@ public class Campo {
         }
 
         return false;
+    }
+
+    void alternarMarcacao() {
+        if (!aberto) {
+            marcado = !marcado;
+        }
+    }
+
+    boolean abrir() {
+        if (!aberto && !marcado) {
+            aberto = true;
+
+            if (minado) {
+                throw new ExplosaoException();
+            }
+
+            if (vizinhancaSegura()) {
+                vizinhos.forEach(v -> v.abrir());
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    boolean vizinhancaSegura(){
+        return vizinhos.stream()
+                .noneMatch(v -> v.minado);
     }
 }
