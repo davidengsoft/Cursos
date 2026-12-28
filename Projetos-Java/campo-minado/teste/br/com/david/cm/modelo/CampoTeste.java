@@ -39,4 +39,15 @@ public class CampoTeste {
 
         assertFalse(resultado);
     }
+
+    @Test
+    void testeValorPadraoMarcado() {
+        assertFalse(campo.isMarcado());
+    }
+
+    @Test
+    void testeAlternarMarcacao() {
+        campo.alternarMarcacao();
+        assertTrue(campo.isMarcado());
+    }
 }
