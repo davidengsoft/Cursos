@@ -62,7 +62,7 @@ public class Tabuleiro {
                 .ifPresent(campo -> campo.abrir());
     }
 
-    public void açternarMarcacao(int linha, int coluna) {
+    public void aternarMarcacao(int linha, int coluna) {
         campos.parallelStream()
                 .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
                 .findFirst()
