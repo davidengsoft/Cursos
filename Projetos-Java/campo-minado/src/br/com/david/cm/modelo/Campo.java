@@ -74,4 +74,16 @@ public class Campo {
     public boolean isMarcado() {
         return marcado;
     }
+
+    public boolean isMinado() {
+        return minado;
+    }
+
+    public boolean isAberto() {
+        return aberto;
+    }
+
+    public void minar(boolean minado) {
+        this.minado = minado;
+    }
 }
