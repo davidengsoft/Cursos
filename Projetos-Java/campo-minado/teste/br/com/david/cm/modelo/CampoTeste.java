@@ -70,7 +70,7 @@ public class CampoTeste {
 
     @Test
     void testeAbrirMinadoNaoMarcado(){
-        campo.minar(true);
+        campo.minar();
 
         assertThrows(ExplosaoException.class,
                 () -> campo.abrir()
