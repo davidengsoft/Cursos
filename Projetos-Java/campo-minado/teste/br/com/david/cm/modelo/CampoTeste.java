@@ -1,11 +1,10 @@
 package br.com.david.cm.modelo;
 
+import br.com.david.cm.excecao.ExplosaoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CampoTeste {
 
@@ -57,4 +56,26 @@ public class CampoTeste {
         campo.alternarMarcacao();
         assertFalse(campo.isMarcado());
     }
+
+    @Test
+    void testeAbrirNaoMinadoNaoMarcado(){
+        assertTrue(campo.abrir());
+    }
+
+    @Test
+    void testeAbrirMarcado() {
+        campo.alternarMarcacao();
+        assertFalse(campo.abrir());
+    }
+
+    @Test
+    void testeAbrirMinadoNaoMarcado(){
+        campo.minar(true);
+
+        assertThrows(ExplosaoException.class,
+                () -> campo.abrir()
+        );
+    }
+
+
 }
