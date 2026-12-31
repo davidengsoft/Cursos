@@ -1,5 +1,7 @@
 package br.com.david.cm.modelo;
 
+import br.com.david.cm.excecao.ExplosaoException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -45,24 +47,31 @@ public class Tabuleiro {
         Predicate<Campo> minado = Campo::isMinado;
 
         do {
+            int aleatorio = (int) (Math.random() * campos.size());
+            campos.get(aleatorio).minar();
+
             minasArmadas = campos.stream()
                     .filter(minado)
                     .count();
-
-            int aleatorio = (int) (Math.random() * campos.size());
-            campos.get(aleatorio).minar();
 
         } while (minasArmadas < minas);
     }
 
     public void abrir(int linha, int coluna) {
-        campos.parallelStream()
-                .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
-                .findFirst()
-                .ifPresent(campo -> campo.abrir());
+
+        try {
+            campos.parallelStream()
+                    .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
+                    .findFirst()
+                    .ifPresent(campo -> campo.abrir());
+        } catch (ExplosaoException e) {
+            campos.forEach(campo -> campo.setAberto(true));
+            throw e;
+        }
+
     }
 
-    public void aternarMarcacao(int linha, int coluna) {
+    public void alternarMarcacao(int linha, int coluna) {
         campos.parallelStream()
                 .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
                 .findFirst()
@@ -70,7 +79,7 @@ public class Tabuleiro {
     }
 
     public boolean objetivoAlcancado() {
-        return campos.stream().allMatch(c -> objetivoAlcancado());
+        return campos.stream().allMatch(c -> c.objetivoAlcancado());
     }
 
     public void reiniciar() {
@@ -83,7 +92,20 @@ public class Tabuleiro {
         StringBuilder builder = new StringBuilder();
         int i = 0;
 
+        builder.append("   ");
+        for (int c = 0; c < colunas; c++) {
+            builder.append(" ");
+            builder.append(c);
+            builder.append(" ");
+
+        }
+
+        builder.append("\n");
+
         for (int linha = 0; linha < linhas; linha++) {
+            builder.append(" ");
+            builder.append(linha);
+            builder.append(" ");
 
             for (int coluna = 0; coluna < colunas; coluna++) {
                 builder.append(" ");
