@@ -123,4 +123,8 @@ public class Campo {
         }
 
     }
+
+    public void setAberto(boolean aberto) {
+        this.aberto = aberto;
+    }
 }
