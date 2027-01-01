@@ -6,9 +6,9 @@ import java.util.function.Predicate;
 
 public class Tabuleiro {
 
-    private int linhas;
-    private int colunas;
-    private int minas;
+    private final int linhas;
+    private final int colunas;
+    private final int minas;
 
     private final List<Campo> campos =  new ArrayList<>();
 
@@ -41,7 +41,7 @@ public class Tabuleiro {
     }
 
     private void sortearMinas() {
-        long minasArmadas = 0;
+        long minasArmadas;
         Predicate<Campo> minado = Campo::isMinado;
 
         do {
@@ -61,7 +61,7 @@ public class Tabuleiro {
             campos.parallelStream()
                     .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
                     .findFirst()
-                    .ifPresent(campo -> campo.abrir());
+                    .ifPresent(Campo::abrir);
         } catch (Exception e) {
             //FIXME Ajustar a implementação do método abrir
             campos.forEach(campo -> campo.setAberto(true));
@@ -74,16 +74,16 @@ public class Tabuleiro {
         campos.parallelStream()
                 .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
                 .findFirst()
-                .ifPresent(campo -> campo.alternarMarcacao());
+                .ifPresent(Campo::alternarMarcacao);
     }
 
     public boolean objetivoAlcancado() {
-        return campos.stream().allMatch(c -> c.objetivoAlcancado());
+        return campos.stream().allMatch(Campo::objetivoAlcancado);
     }
 
     public void reiniciar() {
-        campos.stream().forEach(c -> c.reiniciar());
+        campos.forEach(Campo::reiniciar);
         sortearMinas();
     }
-    
+
 }
