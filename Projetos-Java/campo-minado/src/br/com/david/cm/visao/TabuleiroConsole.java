@@ -71,11 +71,12 @@ public class TabuleiroConsole {
 
             }
 
-            System.out.println(tabuleiro);
 
             System.out.println("\n*============*");
             System.out.println("Você ganhou");
             System.out.println("*============*");
+
+            System.out.println(tabuleiro);
 
         } catch (ExplosaoException e) {
 

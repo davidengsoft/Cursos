@@ -8,6 +8,6 @@ public class Aplicacao {
     public static void main(String[] args) {
 
         TabuleiroConsole tabuleiro
-                = new TabuleiroConsole(new Tabuleiro(6,6,6));
+                = new TabuleiroConsole(new Tabuleiro(6,6,3));
     }
 }

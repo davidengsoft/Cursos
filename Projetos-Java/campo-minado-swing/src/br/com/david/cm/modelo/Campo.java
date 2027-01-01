@@ -108,21 +108,6 @@ public class Campo {
         marcado = false;
     }
 
-    @Override
-    public String toString() {
-        if (marcado) {
-            return "x";
-        } else if (aberto && minado) {
-            return "*";
-        } else if (aberto && minasNaVizinhanca() > 0) {
-            return Long.toString(minasNaVizinhanca());
-        } else if (aberto) {
-            return " ";
-        } else {
-            return "-";
-        }
-
-    }
 
     public void setAberto(boolean aberto) {
         this.aberto = aberto;

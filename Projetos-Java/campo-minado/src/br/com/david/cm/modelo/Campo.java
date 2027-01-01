@@ -93,7 +93,7 @@ public class Campo {
 
     boolean objetivoAlcancado() {
         boolean desvendado = !minado && aberto;
-        boolean protegido = minado && marcado;
+        boolean protegido = minado || marcado;
         return desvendado || protegido;
     }
 
