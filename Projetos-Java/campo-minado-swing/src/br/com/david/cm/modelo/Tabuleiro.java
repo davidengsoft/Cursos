@@ -85,39 +85,5 @@ public class Tabuleiro {
         campos.stream().forEach(c -> c.reiniciar());
         sortearMinas();
     }
-
-    @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder();
-        int i = 0;
-
-        builder.append("   ");
-        for (int c = 0; c < colunas; c++) {
-            builder.append(" ");
-            builder.append(c);
-            builder.append(" ");
-
-        }
-
-        builder.append("\n");
-
-        for (int linha = 0; linha < linhas; linha++) {
-            builder.append(" ");
-            builder.append(linha);
-            builder.append(" ");
-
-            for (int coluna = 0; coluna < colunas; coluna++) {
-                builder.append(" ");
-                builder.append(campos.get(i).toString());
-                builder.append(" ");
-                i++;
-            }
-            builder.append("\n");
-        }
-
-        return builder.toString();
-    }
-
-
-
+    
 }
