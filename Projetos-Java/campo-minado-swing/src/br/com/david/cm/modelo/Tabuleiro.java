@@ -1,7 +1,5 @@
 package br.com.david.cm.modelo;
 
-import br.com.david.cm.excecao.ExplosaoException;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -64,7 +62,8 @@ public class Tabuleiro {
                     .filter(c -> c.getLinha() == linha && c.getColuna() == coluna)
                     .findFirst()
                     .ifPresent(campo -> campo.abrir());
-        } catch (ExplosaoException e) {
+        } catch (Exception e) {
+            //FIXME Ajustar a implementação do método abrir
             campos.forEach(campo -> campo.setAberto(true));
             throw e;
         }

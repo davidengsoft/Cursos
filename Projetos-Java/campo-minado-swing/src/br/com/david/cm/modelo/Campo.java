@@ -1,7 +1,5 @@
 package br.com.david.cm.modelo;
 
-import br.com.david.cm.excecao.ExplosaoException;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +50,7 @@ public class Campo {
             aberto = true;
 
             if (minado) {
-                throw new ExplosaoException();
+               // FIXME Implementar nova versão
             }
 
             if (vizinhancaSegura()) {
@@ -93,7 +91,7 @@ public class Campo {
 
     boolean objetivoAlcancado() {
         boolean desvendado = !minado && aberto;
-        boolean protegido = minado && marcado;
+        boolean protegido = minado || marcado;
         return desvendado || protegido;
     }
 
