@@ -13,10 +13,20 @@ public class Campo {
     private boolean marcado;
 
     private final List<Campo> vizinhos = new ArrayList<>();
+    private final List<CampoObserver> observadores = new ArrayList<>();
 
     Campo(int linha, int coluna) {
         this.linha = linha;
         this.coluna = coluna;
+    }
+
+    public void registrarObservador(CampoObserver observador) {
+        observadores.add(observador);
+    }
+
+    private void notificarObservadores(CampoEvento evento) {
+        observadores
+                .forEach(obs -> obs.eventoOcorreu(this, evento));
     }
 
     boolean adicionarVizingo(Campo vizinho){
@@ -42,16 +52,24 @@ public class Campo {
     void alternarMarcacao() {
         if (!aberto) {
             marcado = !marcado;
+
+            if (marcado) {
+                notificarObservadores(CampoEvento.MARCAR);
+            } else {
+                notificarObservadores(CampoEvento.DESMARCAR);
+            }
         }
     }
 
     boolean abrir() {
         if (!aberto && !marcado) {
-            aberto = true;
 
             if (minado) {
-               // FIXME Implementar nova versão
+                notificarObservadores(CampoEvento.EXPLODIR);
+                return true;
             }
+
+            setAberto(true);
 
             if (vizinhancaSegura()) {
                 vizinhos.forEach(Campo::abrir);
@@ -109,5 +127,9 @@ public class Campo {
 
     public void setAberto(boolean aberto) {
         this.aberto = aberto;
+
+        if (aberto) {
+            notificarObservadores(CampoEvento.ABRIR);
+        }
     }
 }
